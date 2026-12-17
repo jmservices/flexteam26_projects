@@ -1,0 +1,6 @@
+image:
+  repository: registry.jevlab.local/agent/hello-board
+  tag: latest      # coder-ship bumps this to the 7-char commit sha
+  digest: ""       # when set, wins over tag
+ingress:
+  host: hello-board.apps.jevlab.local
