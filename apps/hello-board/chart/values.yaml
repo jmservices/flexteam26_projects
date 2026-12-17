@@ -1,6 +1,0 @@
-image:
-  repository: registry.jevlab.local/agent/hello-board
-  tag: "c9be919"
-  digest: "sha256:6f79dafb7aba540e8447956ee1884fcd92abe2e4fb4e69f57e4db9af6d7352c5"
-ingress:
-  host: hello-board.apps.jevlab.local
