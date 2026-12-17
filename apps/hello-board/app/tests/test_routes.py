@@ -36,3 +36,31 @@ def test_healthz_still_ok() -> None:
     r = client.get("/healthz")
     assert r.status_code == 200
     assert r.json() == {"status": "ok"}
+
+
+def test_api_hello_default_name() -> None:
+    r = client.get("/api/hello")
+    assert r.status_code == 200
+    assert r.json() == {"greeting": "Hello, world!"}
+
+
+def test_api_hello_given_name_is_trimmed() -> None:
+    r = client.get("/api/hello", params={"name": "  Jev  "})
+    assert r.status_code == 200
+    assert r.json() == {"greeting": "Hello, Jev!"}
+
+
+def test_api_hello_over_long_name_truncated_to_40_chars() -> None:
+    r = client.get("/api/hello", params={"name": "x" * 50})
+    assert r.status_code == 200
+    assert r.json() == {"greeting": "Hello, " + "x" * 40 + "!"}
+
+
+def test_index_page_has_hello_form() -> None:
+    r = client.get("/")
+    assert r.status_code == 200
+    body = r.text
+    assert "<form" in body
+    assert "/api/hello" in body
+    # The greeting must be rendered as text, never as HTML.
+    assert "textContent" in body
