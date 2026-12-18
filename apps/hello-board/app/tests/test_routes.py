@@ -64,3 +64,9 @@ def test_index_page_has_hello_form() -> None:
     assert "/api/hello" in body
     # The greeting must be rendered as text, never as HTML.
     assert "textContent" in body
+
+
+def test_index_page_has_footer() -> None:
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "Built by the hermes coder" in r.text
