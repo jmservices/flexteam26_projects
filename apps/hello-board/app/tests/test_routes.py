@@ -69,4 +69,4 @@ def test_index_page_has_hello_form() -> None:
 def test_index_page_has_footer() -> None:
     r = client.get("/")
     assert r.status_code == 200
-    assert "Built by the hermes coder" in r.text
+    assert "Built and shipped by the hermes coder" in r.text

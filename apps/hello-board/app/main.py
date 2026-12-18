@@ -33,7 +33,7 @@ PAGE_TEMPLATE = """<!doctype html>
       });
   });
 </script>
-<footer>Built by the hermes coder</footer>
+<footer>Built and shipped by the hermes coder</footer>
 </body>
 </html>
 """
